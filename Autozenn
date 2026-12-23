@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTOZEN - Fiches automobiles</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#10141d;color:white}
+header{padding:25px;text-align:center;background:#171e2b}
+h1{color:#39b8ff;margin:0;font-size:34px}
+header p{color:#aab7c8}
+main{max-width:650px;margin:35px auto;padding:20px}
+.card{background:#1b2636;padding:25px;border-radius:16px}
+input,button{width:100%;padding:15px;margin-top:12px;border:0;border-radius:9px;font-size:16px}
+input{background:#fff;color:#111}
+button{background:#159ce0;color:white;font-weight:bold}
+#result{margin-top:20px;line-height:1.7}
+footer{text-align:center;color:#8995a5;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>AUTOZEN</h1>
+<p>Toutes les informations sur votre voiture.</p>
+</header>
+<main>
+<div class="card">
+<h2>Rechercher un véhicule</h2>
+<p>Entrez la marque et le modèle de votre voiture.</p>
+<input id="marque" placeholder="Marque (ex : Volkswagen)">
+<input id="modele" placeholder="Modèle (ex : Golf 4)">
+<input id="annee" placeholder="Année (ex : 2003)">
+<button onclick="rechercher()">Afficher la fiche</button>
+<div id="result"></div>
+</div>
+</main>
+<footer>© AUTOZEN - Projet automobile</footer>
+<script>
+function rechercher(){
+const marque=document.getElementById("marque").value.trim();
+const modele=document.getElementById("modele").value.trim();
+const annee=document.getElementById("annee").value.trim();
+const result=document.getElementById("result");
+if(!marque||!modele||!annee){
+result.innerHTML="Merci de remplir les trois champs.";
+return;
+}
+result.innerHTML="<h3>Votre recherche</h3><p><b>Marque :</b> "+escapeHTML(marque)+"</p><p><b>Modèle :</b> "+escapeHTML(modele)+"</p><p><b>Année :</b> "+escapeHTML(annee)+"</p><p>La fiche technique détaillée sera bientôt disponible.</p>";
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+</script>
+</body>
+</html> 
