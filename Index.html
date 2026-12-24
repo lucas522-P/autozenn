@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTOZEN - Fiches automobiles</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131a;color:white;font-family:Arial,sans-serif}
+header{padding:25px 18px;text-align:center;background:#191f2b;border-bottom:2px solid #35a7ff}
+h1{color:#35a7ff;font-size:34px;margin:5px}
+header p{color:#b9c3d0}
+main{max-width:750px;margin:25px auto;padding:15px}
+.panel{background:#1b2230;padding:22px;border-radius:15px;margin-bottom:20px}
+label{display:block;margin:15px 0 7px;color:#c5d0df}
+select,input{width:100%;padding:14px;border:1px solid #3a4659;border-radius:8px;background:#101722;color:white;font-size:16px}
+button{width:100%;padding:15px;background:#1689e8;border:0;border-radius:9px;color:white;font-size:17px;font-weight:bold;margin-top:20px}
+button:active{background:#0864b2}
+#result{display:none}
+h2{color:#35a7ff}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spec{background:#252f40;padding:13px;border-radius:8px}
+.spec small{display:block;color:#aab8ca;margin-bottom:6px}
+.note{color:#bac5d2;line-height:1.5}
+footer{text-align:center;color:#8390a2;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>AUTOZEN</h1>
+<p>Toutes les informations sur votre voiture</p>
+</header>
+<main>
+<section class="panel">
+<h2>Rechercher un véhicule</h2>
+<label for="car">Choisissez votre voiture</label>
+<select id="car">
+<option value="">-- Sélectionner --</option>
+<option value="golf4">Volkswagen Golf 4 1.9 TDI 90</option>
+<option value="golf6">Volkswagen Golf 6 2.0 TDI 140</option>
+<option value="308">Peugeot 308 1.6 BlueHDi 120</option>
+<option value="ibiza">Seat Ibiza 1.9 TDI 100</option>
+<option value="bmw">BMW 320d E90 163</option>
+</select>
+<button onclick="showCar()">Afficher la fiche du véhicule</button>
+</section>
+<section class="panel" id="result">
+<h2 id="name"></h2>
+<div class="specs" id="specs"></div>
+<h2>Fiabilité et entretien</h2>
+<p class="note" id="reliability"></p>
+<p class="note"><b>Important :</b> les données sont indicatives. Elles peuvent varier selon l'année, la version et le moteur exacts.</p>
+</section>
+</main>
+<footer>© AUTOZEN - Informations automobiles</footer>
+<script>
+const cars={
+golf4:{
+name:"Volkswagen Golf 4 1.9 TDI 90",
+power:"90 ch",torque:"210 Nm",fuel:"Diesel",engine:"1.9 TDI",drive:"Traction",consumption:"Environ 5 L/100 km",
+reliability:"Moteur réputé robuste lorsqu'il est entretenu. Vérifier notamment le turbo, le débitmètre, l'embrayage et l'historique de distribution."
+},
+golf6:{
+name:"Volkswagen Golf 6 2.0 TDI 140",
+power:"140 ch",torque:"320 Nm",fuel:"Diesel",engine:"2.0 TDI",drive:"Traction",consumption:"Environ 5 à 6 L/100 km",
+reliability:"Vérifier le filtre à particules, la vanne EGR, le volant moteur et l'embrayage. L'entretien et le code moteur sont importants."
+},
+308:{
+name:"Peugeot 308 1.6 BlueHDi 120",
+power:"120 ch",torque:"300 Nm",fuel:"Diesel",engine:"1.6 BlueHDi",drive:"Traction",consumption:"Environ 4 L/100 km",
+reliability:"Contrôler le système AdBlue, le filtre à particules, la vanne EGR et l'entretien du moteur."
+},
+ibiza:{
+name:"Seat Ibiza 1.9 TDI 100",
+power:"100 ch",torque:"240 Nm",fuel:"Diesel",engine:"1.9 TDI",drive:"Traction",consumption:"Environ 5 L/100 km",
+reliability:"Moteur généralement apprécié pour sa robustesse. Vérifier le turbo, le débitmètre, l'embrayage et la distribution."
+},
+bmw:{
+name:"BMW Série 3 320d E90 163",
+power:"163 ch",torque:"340 Nm",fuel:"Diesel",engine:"2.0 diesel M47",drive:"Propulsion",consumption:"Environ 5 à 6 L/100 km",
+reliability:"Sur cette version, vérifier le turbo, le système d'admission, le volant moteur et l'historique d'entretien."
+}
+};
+function showCar(){
+const key=document.getElementById("car").value;
+if(!key){alert("Choisissez une voiture.");return;}
+const c=cars[key];
+document.getElementById("name").textContent=c.name;
+const fields=[
+["Puissance",c.power],["Couple",c.torque],
+["Carburant",c.fuel],["Moteur",c.engine],
+["Transmission",c.drive],["Consommation indicative",c.consumption]
+];
+document.getElementById("specs").innerHTML=fields.map(f=>'<div class="spec"><small>'+f[0]+'</small><b>'+f[1]+'</b></div>').join("");
+document.getElementById("reliability").textContent=c.reliability;
+document.getElementById("result").style.display="block";
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html> 
